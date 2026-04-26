@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Competitor Research — Synthesizer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --depth: #232323;
+    --depth-light: #2e2e2e;
+    --depth-lighter: #3a3a3a;
+    --flow: #A1FFEF;
+    --flow-dim: rgba(161,255,239,0.12);
+    --flow-mid: rgba(161,255,239,0.25);
+    --clarity: #F3F1E5;
+    --clarity-dim: rgba(243,241,229,0.55);
+    --clarity-faint: rgba(243,241,229,0.12);
+    --focus: #2929FF;
+    --action: #EF584D;
+    --border: rgba(243,241,229,0.12);
+    --border-hover: rgba(161,255,239,0.3);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--depth);
+    color: var(--clarity);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo-mark {
+    width: 28px; height: 28px;
+    background: var(--flow);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 13px; color: var(--depth);
+    font-family: 'Playfair Display', serif;
+  }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--clarity);
+    letter-spacing: -0.01em;
+  }
+  .logo-tag {
+    font-size: 11px;
+    color: var(--flow);
+    background: var(--flow-dim);
+    padding: 3px 8px;
+    border-radius: 20px;
+    margin-left: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  /* SCREENS */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* INPUT SCREEN */
+  .hero {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 72px 24px 48px;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--flow);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--clarity);
+    margin-bottom: 16px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--flow);
+  }
+  .hero p {
+    font-size: 16px;
+    color: var(--clarity-dim);
+    max-width: 480px;
+    margin: 0 auto 48px;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--clarity-faint);
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 28px;
+    text-align: left;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 8px 16px;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--clarity-dim);
+    cursor: pointer;
+    transition: all 0.18s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tab-btn.active {
+    background: var(--depth-light);
+    color: var(--clarity);
+    border: 1px solid var(--border);
+  }
+
+  /* FORM */
+  .form-wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .field { margin-bottom: 20px; text-align: left; }
+  .field label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--flow);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .field input[type=text] {
+    width: 100%;
+    background: var(--clarity-faint);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--clarity);
+    outline: none;
+    transition: border-color 0.18s;
+  }
+  .field input[type=text]::placeholder { color: rgba(243,241,229,0.3); }
+  .field input[type=text]:focus { border-color: var(--flow); }
+
+  /* UPLOAD ZONE */
+  .upload-zone {
+    border: 1px dashed rgba(161,255,239,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.18s, background 0.18s;
+  }
+  .upload-zone:hover { border-color: var(--flow); background: var(--flow-dim); }
+  .upload-icon { font-size: 28px; margin-bottom: 8px; }
+  .upload-title { font-size: 14px; font-weight: 500; color: var(--clarity); margin-bottom: 4px; }
+  .upload-sub { font-size: 12px; color: var(--clarity-dim); }
+  .upload-filename {
+    font-size: 12px;
+    color: var(--flow);
+    margin-top: 10px;
+    font-weight: 500;
+  }
+  .pdf-extracted { margin-top: 20px; }
+
+  /* BUTTON */
+  .btn-cta {
+    width: 100%;
+    padding: 16px;
+    background: var(--flow);
+    color: var(--depth);
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: opacity 0.18s, transform 0.1s;
+    margin-top: 8px;
+  }
+  .btn-cta:hover { opacity: 0.9; }
+  .btn-cta:active { transform: scale(0.99); }
+  .btn-cta:disabled { opacity: 0.35; cursor: not-allowed; }
+  .btn-back {
+    background: var(--clarity-faint);
+    border: 1px solid var(--border);
+    color: var(--clarity-dim);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .btn-back:hover { color: var(--clarity); border-color: var(--border-hover); }
+  .error-msg { color: #EF584D; font-size: 13px; margin-top: 10px; text-align: center; }
+
+  /* LOADING */
+  .loading-wrap {
+    max-width: 480px;
+    margin: 100px auto;
+    text-align: center;
+    padding: 0 24px;
+  }
+  .spinner {
+    width: 40px; height: 40px;
+    border: 2px solid var(--border);
+    border-top-color: var(--flow);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 24px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-title { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+  .loading-sub { font-size: 14px; color: var(--clarity-dim); }
+
+  /* RESULTS */
+  .results-wrap { max-width: 800px; margin: 0 auto; padding: 48px 24px; }
+  .results-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 32px; gap: 16px; flex-wrap: wrap; }
+  .results-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 800; color: var(--clarity); }
+  .results-subtitle { font-size: 14px; color: var(--clarity-dim); margin-top: 4px; }
+
+  .competitor-card {
+    background: var(--depth-light);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: border-color 0.18s, background 0.18s;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .competitor-card:hover { border-color: var(--border-hover); background: var(--depth-lighter); }
+  .comp-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--flow-mid);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px; color: var(--depth);
+    font-family: 'Playfair Display', serif;
+    flex-shrink: 0;
+  }
+  .comp-info { flex: 1; min-width: 0; }
+  .comp-name { font-weight: 600; font-size: 16px; color: var(--clarity); }
+  .comp-brand { font-size: 13px; color: var(--clarity-dim); }
+  .comp-tagline { font-size: 13px; color: var(--clarity-dim); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .comp-right { text-align: right; flex-shrink: 0; }
+  .comp-revenue { font-size: 15px; font-weight: 600; color: var(--flow); }
+  .comp-channel { font-size: 11px; color: var(--clarity-dim); margin-top: 2px; }
+  .comp-cta { font-size: 12px; color: var(--clarity-dim); margin-top: 8px; }
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 20px;
+    margin-left: 6px;
+  }
+  .badge-verified { background: rgba(38,155,85,0.2); color: #6fcf97; }
+  .badge-estimated { background: rgba(234,186,92,0.2); color: #f2c94c; }
+
+  /* BACKBONE */
+  .backbone-wrap { max-width: 800px; margin: 0 auto; padding: 48px 24px; }
+  .backbone-header { margin-bottom: 28px; }
+  .backbone-name { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 800; color: var(--clarity); margin-bottom: 4px; }
+  .backbone-meta { font-size: 14px; color: var(--clarity-dim); }
+  .links-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 28px; }
+  .link-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--clarity-faint);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    color: var(--clarity-dim);
+    text-decoration: none;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .link-pill:hover { border-color: var(--flow); color: var(--flow); }
+
+  .bb-section { margin-bottom: 28px; }
+  .bb-section-title {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--flow);
+    font-weight: 600;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0;
+  }
+  .bb-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .bb-row:last-child { border-bottom: none; }
+  .bb-label {
+    font-size: 12px;
+    color: var(--clarity-dim);
+    padding: 12px 12px 12px 0;
+    font-weight: 500;
+  }
+  .bb-value {
+    font-size: 14px;
+    color: var(--clarity);
+    padding: 12px 0;
+    line-height: 1.6;
+  }
+
+  .bb-loading {
+    padding: 40px 0;
+    text-align: center;
+    display: none;
+  }
+  .bb-loading-text { font-size: 14px; color: var(--clarity-dim); }
+
+  @media (max-width: 600px) {
+    .bb-row { grid-template-columns: 1fr; }
+    .bb-label { padding-bottom: 0; }
+    .bb-value { padding-top: 4px; }
+    .competitor-card { flex-wrap: wrap; }
+    .comp-right { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo-mark">S</div>
+  <span class="logo-text">Synthesizer</span>
+  <span class="logo-tag">Competitor Research</span>
+</nav>
+
+<!-- SCREEN: INPUT -->
+<div id="screen-input" class="screen active">
+  <div class="hero">
+    <div class="hero-eyebrow">Intelligence Tool</div>
+    <h1>Learn from the<br/><em>best in your space</em></h1>
+    <p>Enter your niche and outcome — or upload your Backbone Worksheet — to find the top earners and reverse-engineer their model.</p>
+  </div>
+
+  <div style="max-width:640px;margin:0 auto;padding:0 24px;">
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-manual" onclick="switchTab('manual')">Enter manually</button>
+      <button class="tab-btn" id="tab-pdf" onclick="switchTab('pdf')">Upload Backbone PDF</button>
+    </div>
+  </div>
+
+  <div class="form-wrap">
+    <div id="mode-manual">
+      <div class="field">
+        <label>Who you help (niche)</label>
+        <input type="text" id="niche" placeholder="e.g. adult beginner piano players" />
+      </div>
+      <div class="field">
+        <label>What you help them achieve (outcome)</label>
+        <input type="text" id="outcome" placeholder="e.g. master a Beethoven sonata in 90 days" />
+      </div>
+    </div>
+
+    <div id="mode-pdf" style="display:none;">
+      <div class="field">
+        <div class="upload-zone" onclick="document.getElementById('pdf-upload').click()">
+          <div class="upload-icon">📄</div>
+          <div class="upload-title">Click to upload your Backbone Worksheet PDF</div>
+          <div class="upload-sub">We'll extract your niche and outcome automatically</div>
+          <div class="upload-filename" id="pdf-filename"></div>
+          <input type="file" id="pdf-upload" accept=".pdf" style="display:none;" onchange="handlePDF(this)" />
+        </div>
+        <div class="pdf-extracted" id="pdf-fields" style="display:none;">
+          <div class="field">
+            <label>Who you help (from PDF)</label>
+            <input type="text" id="niche-pdf" placeholder="Extracted from PDF..." />
+          </div>
+          <div class="field">
+            <label>Outcome (from PDF)</label>
+            <input type="text" id="outcome-pdf" placeholder="Extracted from PDF..." />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-cta" id="research-btn" onclick="startResearch()">Find top competitors →</button>
+    <div id="input-error" class="error-msg"></div>
+  </div>
+</div>
+
+<!-- SCREEN: LOADING -->
+<div id="screen-loading" class="screen">
+  <div class="loading-wrap">
+    <div class="spinner"></div>
+    <div class="loading-title" id="loading-title">Researching your space</div>
+    <div class="loading-sub" id="loading-sub">Finding the top earners in your niche...</div>
+  </div>
+</div>
+
+<!-- SCREEN: RESULTS -->
+<div id="screen-results" class="screen">
+  <div class="results-wrap">
+    <div class="results-header">
+      <div>
+        <div class="results-title">Top competitors</div>
+        <div class="results-subtitle" id="results-subtitle"></div>
+      </div>
+      <button class="btn-back" onclick="goBack()">← Start over</button>
+    </div>
+    <div id="competitors-list"></div>
+  </div>
+</div>
+
+<!-- SCREEN: BACKBONE -->
+<div id="screen-backbone" class="screen">
+  <div class="backbone-wrap">
+    <div style="margin-bottom: 20px;">
+      <button class="btn-back" onclick="showResults()">← Back to list</button>
+    </div>
+    <div class="backbone-header">
+      <div class="backbone-name" id="backbone-name"></div>
+      <div class="backbone-meta" id="backbone-meta"></div>
+    </div>
+    <div class="links-row" id="backbone-links"></div>
+    <div class="bb-loading" id="bb-loading">
+      <div class="spinner" style="margin-bottom:16px;"></div>
+      <div class="bb-loading-text">Building backbone from live research...</div>
+    </div>
+    <div id="backbone-content"></div>
+  </div>
+</div>
+
+<script>
+// *** PASTE YOUR CLOUDFLARE WORKER URL HERE ***
+// e.g. https://competitor-research.yourname.workers.dev
+const RAILWAY_URL = 'YOUR_RAILWAY_URL_HERE';
+
+let currentTab = 'manual';
+let competitors = [];
+let currentNiche = '';
+let currentOutcome = '';
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.getElementById('tab-manual').classList.toggle('active', tab === 'manual');
+  document.getElementById('tab-pdf').classList.toggle('active', tab === 'pdf');
+  document.getElementById('mode-manual').style.display = tab === 'manual' ? 'block' : 'none';
+  document.getElementById('mode-pdf').style.display = tab === 'pdf' ? 'block' : 'none';
+}
+
+function goBack() { showScreen('screen-input'); }
+function showResults() { showScreen('screen-results'); }
+
+async function callClaude(messages, useSearch) {
+  const body = {
+    model: 'claude-sonnet-4-20250514',
+    max_tokens: 1000,
+    messages
+  };
+  if (useSearch) body.tools = [{ type: 'web_search_20250305', name: 'web_search' }];
+  const resp = await fetch(WORKER_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  const data = await resp.json();
+  return data.content.filter(c => c.type === 'text').map(c => c.text).join('');
+}
+
+async function handlePDF(input) {
+  const file = input.files[0];
+  if (!file) return;
+  document.getElementById('pdf-filename').textContent = file.name;
+  document.getElementById('pdf-fields').style.display = 'block';
+  document.getElementById('niche-pdf').value = 'Extracting...';
+  document.getElementById('outcome-pdf').value = 'Extracting...';
+
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    const base64 = e.target.result.split(',')[1];
+    try {
+      const body = {
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 500,
+        messages: [{
+          role: 'user',
+          content: [
+            { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: base64 } },
+            { type: 'text', text: 'Extract from this Business Backbone Worksheet: (1) the niche / who they serve, and (2) the outcome / what they help them achieve. Respond ONLY in JSON like: {"niche": "...", "outcome": "..."}. No markdown, no preamble.' }
+          ]
+        }]
+      };
+      const resp = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const data = await resp.json();
+      const text = data.content.find(c => c.type === 'text')?.text || '{}';
+      const parsed = JSON.parse(text.replace(/```json|```/g, '').trim());
+      document.getElementById('niche-pdf').value = parsed.niche || '';
+      document.getElementById('outcome-pdf').value = parsed.outcome || '';
+    } catch(e) {
+      document.getElementById('niche-pdf').value = '';
+      document.getElementById('outcome-pdf').value = '';
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function getNicheOutcome() {
+  if (currentTab === 'pdf') {
+    return { niche: document.getElementById('niche-pdf').value.trim(), outcome: document.getElementById('outcome-pdf').value.trim() };
+  }
+  return { niche: document.getElementById('niche').value.trim(), outcome: document.getElementById('outcome').value.trim() };
+}
+
+async function startResearch() {
+  const { niche, outcome } = getNicheOutcome();
+  document.getElementById('input-error').textContent = '';
+  if (!niche || !outcome) { document.getElementById('input-error').textContent = 'Please fill in both fields.'; return; }
+  currentNiche = niche;
+  currentOutcome = outcome;
+  showScreen('screen-loading');
+  document.getElementById('loading-title').textContent = 'Researching your space';
+  document.getElementById('loading-sub').textContent = 'Finding the top earners in your niche...';
+
+  try {
+    const compResp = await fetch(RAILWAY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        tools: [{ type: 'web_search_20250305', name: 'web_search' }],
+        messages: [{ role: 'user', content: `Search and find the top 5 people making the most money in this niche: "${niche}" helping people "${outcome}". Return ONLY a JSON array, no markdown: [{"name":"Full Name","brand":"Brand","estimatedRevenue":"$X/mo","revenueConfidence":"high|medium|low","primaryChannel":"YouTube|etc","tagline":"what they do","website":"https://...","youtube":"https://... or null","instagram":"https://... or null","twitter":"https://... or null","podcast":"https://... or null"}]` }]
+      })
+    });
+    const compData = await compResp.json();
+    let jsonStr = compData.content.filter(c => c.type === 'text').map(c => c.text).join('').replace(/```json|```/g, '').trim();
+    const s = jsonStr.indexOf('['), e = jsonStr.lastIndexOf(']');
+    if (s !== -1 && e !== -1) jsonStr = jsonStr.slice(s, e + 1);
+    competitors = JSON.parse(jsonStr);
+    renderResults();
+  } catch(err) {
+    showScreen('screen-input');
+    document.getElementById('input-error').textContent = 'Research failed. Please try again.';
+  }
+}
+
+function renderResults() {
+  document.getElementById('results-subtitle').textContent = `Niche: ${currentNiche}`;
+  const list = document.getElementById('competitors-list');
+  list.innerHTML = '';
+  competitors.forEach((c, i) => {
+    const initial = (c.name || c.brand || '?')[0].toUpperCase();
+    const badgeClass = c.revenueConfidence === 'high' ? 'badge-verified' : 'badge-estimated';
+    const badgeLabel = c.revenueConfidence === 'high' ? 'Verified' : 'Estimated';
+    const card = document.createElement('div');
+    card.className = 'competitor-card';
+    card.innerHTML = `
+      <div class="comp-avatar">${initial}</div>
+      <div class="comp-info">
+        <div class="comp-name">${c.name} ${c.brand && c.brand !== c.name ? `<span class="comp-brand">· ${c.brand}</span>` : ''}</div>
+        <div class="comp-tagline">${c.tagline || ''}</div>
+      </div>
+      <div class="comp-right">
+        <div class="comp-revenue">${c.estimatedRevenue} <span class="badge ${badgeClass}">${badgeLabel}</span></div>
+        <div class="comp-channel">${c.primaryChannel || ''}</div>
+        <div class="comp-cta">View backbone →</div>
+      </div>
+    `;
+    card.onclick = () => loadBackbone(i);
+    list.appendChild(card);
+  });
+  showScreen('screen-results');
+}
+
+async function loadBackbone(index) {
+  const c = competitors[index];
+  document.getElementById('backbone-name').textContent = c.name;
+  document.getElementById('backbone-meta').textContent = [c.brand !== c.name ? c.brand : '', c.estimatedRevenue].filter(Boolean).join(' · ');
+
+  const linksEl = document.getElementById('backbone-links');
+  linksEl.innerHTML = '';
+  [['🌐 Website', c.website], ['▶ YouTube', c.youtube], ['◉ Instagram', c.instagram], ['✕ Twitter/X', c.twitter], ['◎ Podcast', c.podcast]]
+    .filter(([, url]) => url && url !== 'null')
+    .forEach(([label, url]) => {
+      const a = document.createElement('a');
+      a.className = 'link-pill';
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = label;
+      linksEl.appendChild(a);
+    });
+
+  document.getElementById('backbone-content').innerHTML = '';
+  document.getElementById('bb-loading').style.display = 'block';
+  showScreen('screen-backbone');
+
+  try {
+    const bbResp = await fetch(RAILWAY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        tools: [{ type: 'web_search_20250305', name: 'web_search' }],
+        messages: [{ role: 'user', content: `Search the web for ${c.name} (${c.brand || ''}) who teaches "${currentNiche}" to achieve "${currentOutcome}". Build their Business Backbone. Return ONLY JSON, no markdown: {"proof":{"proof1":"...","proof2":"...","proof3":"..."},"niche":{"whoTheyServe":"...","currentSituation":"...","problems":"...","desires":"...","whoTheyDontServe":"..."},"offer":{"name":"...","outcome":"...","price":"...","uniqueMechanism":"...","deliverables":"...","guarantee":"...","scarcityUrgency":"..."},"backstory":{"pastSituation":"...","pastPains":"...","pastDesires":"...","epiphany":"...","currentSituation":"..."}}` }]
+      })
+    });
+    const bbData = await bbResp.json();
+    let jsonStr = bbData.content.filter(c => c.type === 'text').map(c => c.text).join('').replace(/```json|```/g, '').trim();
+    const s = jsonStr.indexOf('{'), e = jsonStr.lastIndexOf('}');
+    if (s !== -1 && e !== -1) jsonStr = jsonStr.slice(s, e + 1);
+    const bb = JSON.parse(jsonStr);
+    document.getElementById('bb-loading').style.display = 'none';
+    renderBackbone(bb);
+  } catch(err) {
+    document.getElementById('bb-loading').style.display = 'none';
+    document.getElementById('backbone-content').innerHTML = '<p style="color:#EF584D;font-size:14px;">Could not generate backbone. Please try again.</p>';
+  }
+}
+
+function makeSection(title, rows) {
+  const wrap = document.createElement('div');
+  wrap.className = 'bb-section';
+  const header = document.createElement('div');
+  header.className = 'bb-section-title';
+  header.textContent = title;
+  wrap.appendChild(header);
+  rows.forEach(([label, value]) => {
+    if (!value || value === '...') return;
+    const row = document.createElement('div');
+    row.className = 'bb-row';
+    row.innerHTML = `<div class="bb-label">${label}</div><div class="bb-value">${value}</div>`;
+    wrap.appendChild(row);
+  });
+  return wrap;
+}
+
+function renderBackbone(bb) {
+  const el = document.getElementById('backbone-content');
+  el.innerHTML = '';
+  el.appendChild(makeSection('Proof', [['Proof 1', bb.proof?.proof1], ['Proof 2', bb.proof?.proof2], ['Proof 3', bb.proof?.proof3]]));
+  el.appendChild(makeSection('Niche', [['Who they serve', bb.niche?.whoTheyServe], ['Current situation', bb.niche?.currentSituation], ['Problems', bb.niche?.problems], ['Desires', bb.niche?.desires], ["Who they don't serve", bb.niche?.whoTheyDontServe]]));
+  el.appendChild(makeSection('Premium offer', [['Offer name', bb.offer?.name], ['Outcome', bb.offer?.outcome], ['Price', bb.offer?.price], ['Unique mechanism', bb.offer?.uniqueMechanism], ['Deliverables', bb.offer?.deliverables], ['Guarantee', bb.offer?.guarantee], ['Scarcity / urgency', bb.offer?.scarcityUrgency]]));
+  el.appendChild(makeSection('Backstory', [['Past situation', bb.backstory?.pastSituation], ['Past pains', bb.backstory?.pastPains], ['Past desires', bb.backstory?.pastDesires], ['Epiphany', bb.backstory?.epiphany], ['Current situation', bb.backstory?.currentSituation]]));
+}
+</script>
+</body>
+</html>
